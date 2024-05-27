@@ -14,7 +14,7 @@ Populaire websites die Drupal gebruiken zijn onder andere WhiteHouse.gov, The Ec
 
 ### Opstart-instructies:
 
-1. Zorg ervoor dat Docker op je systeem is geïnstalleerd.
+1. Zorg ervoor dat Docker op je systeem is geïnstalleerd. [Docker Wiki](Docker)
 2. Maak een nieuw projectmap aan voor je Drupal-installatie.
 3. Maak een `docker-compose.yml`-bestand aan in de projectmap:
 
