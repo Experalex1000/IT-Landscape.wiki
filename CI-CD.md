@@ -41,7 +41,7 @@ jobs:
       uses: actions/checkout@v2
 
     - name: Log in to GitHub Container Registry
-      run: echo ${{ secrets.GHCR_PAT }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+      run: echo ${{ secrets.KEY }} | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
     - name: Build Docker image
       run: docker build . -t ghcr.io/${{ github.repository }}/getting-started:${{ github.sha }}
