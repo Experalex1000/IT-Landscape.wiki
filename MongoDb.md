@@ -100,5 +100,3 @@ docker ps
 
 - Controleer of de juiste gebruikersnaam en wachtwoord worden gebruikt.
 - Controleer de environment variabelen in het `docker-compose.yml` bestand.
-
-Plaats deze stappen en informatie in de Wiki-sectie van je GitHub-project voor een duidelijke en beknopte handleiding voor teamleden en toekomstige referentie.
