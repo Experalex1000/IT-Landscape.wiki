@@ -1,5 +1,3 @@
-### Documentatie voor de Wiki van je GitHub Project
-
 #### Setup van MongoDB met Docker Compose
 
 **Stap 1: Installatie**
