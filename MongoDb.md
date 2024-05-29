@@ -100,3 +100,8 @@ docker ps
 
 - Controleer of de juiste gebruikersnaam en wachtwoord worden gebruikt.
 - Controleer de environment variabelen in het `docker-compose.yml` bestand.
+
+**Screenshots**
+
+- Login MongoDP Compass
+![Image_Connecting_Database](https://github.com/Experalex1000/IT-Landscape/assets/57832853/15f1cbc7-aa97-48a0-9901-5c9a9993623c)
