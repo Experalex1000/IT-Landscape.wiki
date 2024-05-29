@@ -1,5 +1,3 @@
-Prima, laten we Drupal gebruiken voor deze opdracht. Hier zijn de stappen:
-
 ### Inleiding tot CMS: Drupal
 
 Drupal is een krachtig open-source CMS dat bekend staat om zijn flexibiliteit en schaalbaarheid. Het is gebouwd in PHP en maakt gebruik van een MySQL-database voor gegevensopslag. Drupal wordt vaak gebruikt voor complexe websites en webtoepassingen.
