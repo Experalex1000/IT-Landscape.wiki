@@ -77,7 +77,8 @@ docker-compose up -d
 - Instalatie Drupal
 ![Image_Installing_Drupal](https://github.com/Experalex1000/IT-Landscape/assets/57832853/05e9e75d-93ab-41e3-a418-60f6cb65bf5a)
 
-- 
+- Site
+![Drupal Site](https://github.com/Experalex1000/IT-Landscape/assets/57832853/687cf4ee-3332-430d-a4d5-866aa80e5717)
 - 
 
 Dit zijn de stappen die je kunt volgen om Drupal met Docker op te zetten en een cv-pagina te maken. Laat me weten als je nog vragen hebt of als je ergens vastloopt!
