@@ -1,8 +1,7 @@
-**Inleiding:**
+### Inleiding: ###
 
 Een CI/CD (Continuous Integration/Continuous Deployment) pipeline is een essentieel onderdeel van moderne softwareontwikkeling. Het stelt ontwikkelaars in staat om code snel en efficiënt te testen, integreren en implementeren. In deze wiki gaan we stap voor stap door het proces van het opzetten van een CI/CD pipeline om Docker images automatisch naar de GitHub Container Registry te pushen.
 
----
 
 **Stappenplan:**
 
