@@ -15,7 +15,7 @@ Belangrijkste concepten van Drupal:
 3. Maak een `docker-compose.yml` bestand aan in de projectmap:
 
 ```yaml
-version: '3'
+version: '3' 
 
 services:
   db:
