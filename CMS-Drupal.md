@@ -1,14 +1,12 @@
 ### Inleiding tot CMS: Drupal
 
-Drupal is een krachtig open-source CMS dat bekend staat om zijn flexibiliteit en schaalbaarheid. Het is gebouwd in PHP en maakt gebruik van een MySQL-database voor gegevensopslag. Drupal wordt vaak gebruikt voor complexe websites en webtoepassingen.
+Drupal is een open-source CMS. Het is gebouwd in PHP en maakt gebruik van een MySQL-database voor gegevensopslag. Drupal wordt vaak gebruikt voor complexe websites en webtoepassingen.
 
 Belangrijkste concepten van Drupal:
 
 - **Content types en velden**: Drupal maakt gebruik van content types om verschillende soorten inhoud te definiëren, zoals artikelen, pagina's, gebruikersprofielen, etc. Velden kunnen worden toegevoegd aan content types om specifieke informatie op te slaan.
 - **Modules**: Drupal heeft een modulair systeem waarmee functionaliteit kan worden toegevoegd of uitgebreid via modules. Er zijn duizenden modules beschikbaar voor verschillende doeleinden.
 - **Thema's**: Het uiterlijk van een Drupal-site kan worden aangepast met behulp van thema's. Drupal biedt ook krachtige tools voor het maken van op maat gemaakte thema's.
-
-Populaire websites die Drupal gebruiken zijn onder andere WhiteHouse.gov, The Economist en NBC.
 
 ### Opstart-instructies:
 
