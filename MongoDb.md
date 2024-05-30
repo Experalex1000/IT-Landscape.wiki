@@ -54,39 +54,25 @@ Controleer of de container draait met:
 docker ps
 ```
 
-**Stap 6: Toegang tot MongoDB**
+**Stap 6: Inloggen MongoDB Compass**
+1. **Download en installeer MongoDB Compass**:
+   Ga naar de [MongoDB Compass downloadpagina](https://www.mongodb.com/try/download/compass) en download de versie die compatibel is met jouw besturingssysteem. Volg de installatie-instructies om Compass te installeren.
 
-Toegang krijgen tot de MongoDB shell met:
+2. **Start MongoDB Compass**:
+   Open MongoDB Compass na de installatie.
 
-```bash
-docker exec -it mongo-container mongo -u admin -p password
-```
+3. **Maak verbinding met je MongoDB container**:
+   - Klik op de knop "New Connection" om een nieuwe verbinding toe te voegen.
+   - Vul het volgende in bij het veld "Connection String":
 
-### Beheren van de MongoDB container
+     ```plaintext
+     mongodb://admin:password@localhost:27017
+     ```
 
-**Container stoppen:**
+   - Klik op "Connect" om verbinding te maken met je MongoDB database.
 
-```bash
-docker-compose down
-```
-
-**Container opnieuw starten:**
-
-```bash
-docker-compose up -d
-```
-
-**Logboeken bekijken:**
-
-```bash
-docker-compose logs
-```
-
-**Container status controleren:**
-
-```bash
-docker ps
-```
+4. **Verifieer de verbinding**:
+  
 
 ### Troubleshooting
 
