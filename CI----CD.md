@@ -232,5 +232,3 @@ Beschrijving: Test de Docker-image lokaal of in een testomgeving om te controler
    ```
 
 ---
-
-Je kunt deze structuur aanpassen en uitbreiden op basis van de specifieke behoeften en complexiteit van je project.
