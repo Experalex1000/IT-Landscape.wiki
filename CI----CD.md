@@ -230,5 +230,3 @@ Beschrijving: Test de Docker-image lokaal of in een testomgeving om te controler
    ```sh
    docker run -d -p 8080:80 ghcr.io/username/repository/my-docker-app:latest
    ```
-
----
