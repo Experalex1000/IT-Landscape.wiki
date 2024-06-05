@@ -1,7 +1,5 @@
 # CI/CD Pipeline voor Docker met GitHub Actions
 
-Deze wiki beschrijft de stappen om een CI/CD pipeline op te zetten met GitHub Actions voor het automatisch bouwen en pushen van een Docker-image naar de GitHub Container Registry.
-
 ## Stappen
 
 ### 1. Initialiseren van de Git-repository
@@ -87,7 +85,103 @@ Beschrijving: Maak een GitHub Actions workflow aan voor het automatisch bouwen e
 
 2. Voeg een YAML-bestand toe met de gewenste configuratie voor de workflow. Bijvoorbeeld `docker-image.yml`.
 
-### 7. Pushen van de workflow naar GitHub
+   ```sh
+   touch .github/workflows/docker-image.yml
+   ```
+
+3. Voeg de volgende inhoud toe aan `docker-image.yml`:
+
+   ```yaml
+   name: Build and Push Docker image
+
+   on:
+     push:
+       branches:
+         - master
+
+   jobs:
+     build:
+       runs-on: ubuntu-latest
+
+       steps:
+         - name: Checkout repository
+           uses: actions/checkout@v2
+
+         - name: Set repository name variable
+           id: vars
+           run: echo "::set-output name=repo::${GITHUB_REPOSITORY,,}"
+
+         - name: Log in to GitHub Container Registry
+           uses: docker/login-action@v2
+           with:
+             registry: ghcr.io
+             username: ${{ github.actor }}
+             password: ${{ secrets.GITHUB_TOKEN }}
+
+         - name: Build the Docker image
+           run: docker build -t ghcr.io/${{ steps.vars.outputs.repo }}/my-docker-app:latest .
+
+         - name: Push the Docker image
+           run: docker push ghcr.io/${{ steps.vars.outputs.repo }}/my-docker-app:latest
+   ```
+
+### 7. Uitleg van de GitHub Actions workflow
+
+Beschrijving: Dit gedeelte geeft een gedetailleerde uitleg van de verschillende stappen in het `docker-image.yml` workflow-bestand.
+
+#### Uitleg van de workflow
+
+- **name**: De naam van de workflow. Dit is hoe de workflow zal worden geïdentificeerd in het GitHub Actions tabblad.
+
+- **on**: Definieert de gebeurtenis die de workflow triggert. In dit geval wordt de workflow geactiveerd wanneer er een push is naar de `master` branch.
+
+- **jobs**: Bevat een lijst van taken (jobs) die moeten worden uitgevoerd als onderdeel van de workflow. In dit geval is er één job genaamd `build`.
+
+- **runs-on**: Specificeert de omgeving waarin de job moet worden uitgevoerd. `ubuntu-latest` betekent dat de job zal draaien op de laatste versie van Ubuntu.
+
+- **steps**: Bevat een lijst van stappen die moeten worden uitgevoerd binnen de job.
+
+  - **Checkout repository**: Deze stap gebruikt de `actions/checkout@v2` actie om de repository code naar de runner te klonen.
+
+    ```yaml
+    - name: Checkout repository
+      uses: actions/checkout@v2
+    ```
+
+  - **Set repository name variable**: Deze stap zet de repository naam in kleine letters en slaat deze op als een output variabele genaamd `repo`.
+
+    ```yaml
+    - name: Set repository name variable
+      id: vars
+      run: echo "::set-output name=repo::${GITHUB_REPOSITORY,,}"
+    ```
+
+  - **Log in to GitHub Container Registry**: Deze stap gebruikt de `docker/login-action@v2` actie om in te loggen bij de GitHub Container Registry met de `GITHUB_TOKEN` secret.
+
+    ```yaml
+    - name: Log in to GitHub Container Registry
+      uses: docker/login-action@v2
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    ```
+
+  - **Build the Docker image**: Deze stap bouwt de Docker image met de repository naam en tag `latest`.
+
+    ```yaml
+    - name: Build the Docker image
+      run: docker build -t ghcr.io/${{ steps.vars.outputs.repo }}/my-docker-app:latest .
+    ```
+
+  - **Push the Docker image**: Deze stap pusht de Docker image naar de GitHub Container Registry.
+
+    ```yaml
+    - name: Push the Docker image
+      run: docker push ghcr.io/${{ steps.vars.outputs.repo }}/my-docker-app:latest
+    ```
+
+### 8. Pushen van de workflow naar GitHub
 
 Beschrijving: Push de GitHub Actions workflow naar de GitHub repository.
 
@@ -111,7 +205,7 @@ Beschrijving: Push de GitHub Actions workflow naar de GitHub repository.
    git push origin master
    ```
 
-### 8. Controleren van de GitHub Actions workflow
+### 9. Controleren van de GitHub Actions workflow
 
 Beschrijving: Controleer of de GitHub Actions workflow correct wordt uitgevoerd na het pushen van wijzigingen naar de repository.
 
@@ -119,7 +213,7 @@ Beschrijving: Controleer of de GitHub Actions workflow correct wordt uitgevoerd 
 
 1. Ga naar het `Actions` tabblad van de GitHub repository om de status van de workflow te controleren.
 
-### 9. Testen van de Docker-image
+### 10. Testen van de Docker-image
 
 Beschrijving: Test de Docker-image lokaal of in een testomgeving om te controleren of alles correct werkt.
 
@@ -128,11 +222,15 @@ Beschrijving: Test de Docker-image lokaal of in een testomgeving om te controler
 1. Pull de Docker-image vanuit de GitHub Container Registry.
 
    ```sh
-   docker pull ghcr.io/username/repository/image:tag
+   docker pull ghcr.io/username/repository/my-docker-app:latest
    ```
 
 2. Run de Docker-image en controleer of de gewenste functionaliteit correct werkt.
 
    ```sh
-   docker run -d -p 8080:80 ghcr.io/username/repository/image:tag
+   docker run -d -p 8080:80 ghcr.io/username/repository/my-docker-app:latest
    ```
+
+---
+
+Je kunt deze structuur aanpassen en uitbreiden op basis van de specifieke behoeften en complexiteit van je project.
